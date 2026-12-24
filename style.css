@@ -1,9 +1,18 @@
+:root {
+    --donkergroen: #054905;
+    --lichtgroen: #E1ECCA;
+    --felgroen: #c3f584;
+    --achtergrond: #f3f8ea;
+    --veer: cubic-bezier(.3, 1.6, .5, 1);
+}
+
+/* ===== Basis ===== */
+
 body {
     font-family: 'DM Sans', sans-serif;
     margin: 0;
     padding: 20px;
-    background-color: #f3f8EA;
-
+    background: var(--achtergrond);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -11,11 +20,11 @@ body {
 }
 
 main {
-    flex: 1;                      /* neemt alle ruimte tussen nav en footer in */
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;      /* verticaal centreren */
-    align-items: center;          /* horizontaal centreren */
+    justify-content: center;
+    align-items: center;
     text-align: center;
     padding: 40px 20px;
 }
@@ -24,7 +33,7 @@ main h1 {
     font-size: clamp(2.5rem, 8vw, 6rem);
     margin: 0 0 24px;
     line-height: 1.1;
-    color: #054905
+    color: var(--donkergroen);
 }
 
 main p {
@@ -34,115 +43,320 @@ main p {
     margin: 0;
 }
 
+/* ===== Alle knoppen (menu, midden en footer) ===== */
+
+nav a,
+.knop,
+footer a {
+    background: var(--achtergrond);
+    color: var(--donkergroen);
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--donkergroen);
+    border-radius: 999px;
+    box-shadow: 0 5px 0 var(--donkergroen);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+nav a:hover, nav a:focus-visible,
+.knop:hover, .knop:focus-visible,
+footer a:hover, footer a:focus-visible {
+    background: var(--felgroen);
+}
+
+nav a:active,
+footer a:active {
+    transform: translateY(5px) scale(0.96);
+    box-shadow: 0 0 0 var(--donkergroen);
+}
+
+/* ===== Menu ===== */
+
 nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    gap: 14px;
     padding: 16px;
-    background: #E1ECCA;
-    color: darkslategrey;
+    background: var(--lichtgroen);
     border-radius: 10px;
 }
 
 nav a {
-    color: black;
-    text-decoration: none;
+    padding: 10px 22px;
+    animation: plof 0.6s var(--veer) backwards;
 }
 
-nav a:hover {
-    text-decoration: underline;
+nav a:nth-child(1) { --draai: -4deg; }
+nav a:nth-child(2) { --draai: 3deg;  animation-delay: 0.1s; }
+nav a:nth-child(3) { --draai: -3deg; animation-delay: 0.2s; }
+nav a:nth-child(4) { --draai: 4deg;  animation-delay: 0.3s; }
+
+nav a:hover,
+nav a:focus-visible {
+    transform: translateY(-5px) rotate(var(--draai)) scale(1.08);
+    box-shadow: 0 10px 0 var(--donkergroen);
+    /* plof blijft staan, zodat die niet opnieuw start */
+    animation: plof 0.6s var(--veer) backwards, wiebel 0.6s ease;
 }
 
-article {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;   /* links tekst, rechts media */
-    gap: 40px;
-    padding: 40px 20px;
-    align-items: start;
-}
-
-aside {
-    position: sticky;                 /* blijft in beeld tijdens het scrollen */
-    top: 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-aside figure {
-    margin: 0;
-    min-height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #E1ECCA;
-    color: darkslategrey;
-    border-radius: 10px;
-    font-size: 1.2rem;
-    overflow: hidden;
-}
-
-aside figure:nth-child(n+3) {         /* derde afbeelding en video over de volle breedte */
-    grid-column: 1 / -1;
-}
-
-aside figure:last-child {
-    min-height: 260px;                /* de video iets hoger */
-}
-
-aside img,
-aside video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-@media (max-width: 800px) {
-    article {
-        grid-template-columns: 1fr;   /* onder elkaar op smalle schermen */
-    }
-    aside {
-        position: static;
-    }
-}
+/* ===== Knoppen in het midden ===== */
 
 .knoppen {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    margin-top: 40px;
+    gap: 44px 32px;
+    margin-top: 72px;
 }
 
 .knop {
-    background: #E1ECCA;
-    color: black;
-    text-decoration: none;
-    font-size: 1.3rem;
-    font-weight: 500;
+    position: relative;
     padding: 16px 36px;
-    border-radius: 10px;
-    transition: transform 0.2s, background 0.2s;
+    font-size: 1.3rem;
+    background: var(--lichtgroen);
+    box-shadow: 0 7px 0 var(--donkergroen);
+    transition: transform 0.25s cubic-bezier(.3, 1.8, .5, 1), box-shadow 0.25s, background-color 0.25s;
+    animation: zweef 3s ease-in-out infinite;
 }
 
-.knop:hover {
-    background: #d2e0b4;
-    transform: translateY(-3px);
+.knop:nth-child(2) { animation-delay: -1s; }
+.knop:nth-child(3) { animation-delay: -2s; }
+
+.knop:hover,
+.knop:focus-visible {
+    transform: translateY(-6px) scale(1.1);
+    box-shadow: 0 13px 0 var(--donkergroen);
+    animation-play-state: paused;
 }
+
+.knop:active {
+    transform: translateY(6px) scale(0.96);
+    box-shadow: 0 1px 0 var(--donkergroen);
+}
+
+/* Emoji's: verstopt tot je over de knop gaat */
+.knop::before,
+.knop::after {
+    position: absolute;
+    font-size: 2rem;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, translate 0.4s cubic-bezier(.3, 1.8, .5, 1), rotate 0.4s;
+}
+
+.knop:hover::before, .knop:hover::after,
+.knop:focus-visible::before, .knop:focus-visible::after {
+    opacity: 1;
+}
+
+/* Portfolio: blaadje en ster */
+.knop:nth-child(1)::before { content: "📄"; top: 0; left: 15%; }
+.knop:nth-child(1)::after  { content: "⭐"; top: 0; right: 15%; }
+.knop:nth-child(1):hover::before,
+.knop:nth-child(1):focus-visible::before { translate: -35px -48px; rotate: -25deg; }
+.knop:nth-child(1):hover::after,
+.knop:nth-child(1):focus-visible::after  { translate: 35px -48px; rotate: 360deg; }
+
+/* Werkplekbezoek: rijdend autootje */
+.knop:nth-child(2)::before { content: "📍"; top: -1.1em; right: 0; }
+.knop:nth-child(2)::after  { content: "🚗"; top: -1.1em; left: 0; scale: -1 1; }
+.knop:nth-child(2):hover::after,
+.knop:nth-child(2):focus-visible::after { animation: rijden 1.2s ease-in-out forwards; }
+
+/* Over mij: zwaaiend handje */
+.knop:nth-child(3)::after {
+    content: "👋";
+    top: -1.2em;
+    right: 0;
+    translate: 0 30px;
+    transform-origin: 70% 90%;
+}
+.knop:nth-child(3):hover::after,
+.knop:nth-child(3):focus-visible::after {
+    translate: 0 0;
+    animation: zwaai 0.7s ease-in-out infinite;
+}
+
+/* ===== Footer ===== */
 
 footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 32px;
     margin-top: auto;
-    padding: 20px;
-    background: #E1ECCA;
-    color: black;
-    border-radius: 10px;
+    padding: 36px 20px 28px;
+    background: var(--lichtgroen);
+    color: var(--donkergroen);
+    border: 2px solid var(--donkergroen);
+    border-radius: 40px 40px 10px 10px;
 }
 
 footer p {
-    margin: 8px 0;
+    margin: 0;
+    font-weight: 700;
+    text-align: center;
+}
+
+footer p:first-child {
+    width: 100%;
+    font-size: 1.8rem;
 }
 
 footer a {
-    color: #222;
+    display: inline-block;
+    margin: 6px 0 0 6px;
+    padding: 10px 20px;
+    overflow-wrap: anywhere;
+}
+
+footer a:hover,
+footer a:focus-visible {
+    transform: translateY(-4px) rotate(-2deg);
+    box-shadow: 0 9px 0 var(--donkergroen);
+}
+
+footer a::before {
+    display: inline-block;
+    margin-right: 8px;
+}
+
+footer a[href^="mailto:"]::before { content: "✉️"; }
+footer a[href^="tel:"]::before    { content: "📞"; }
+
+footer a[href^="mailto:"]:hover::before,
+footer a[href^="mailto:"]:focus-visible::before { animation: verstuur 0.9s ease-in-out; }
+
+footer a[href^="tel:"]:hover::before,
+footer a[href^="tel:"]:focus-visible::before { animation: rinkel 0.5s linear infinite; }
+
+/* ===== Pagina's met tekst en media ===== */
+
+article {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;      /* links tekst, rechts media */
+    gap: 48px;
+    align-items: start;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+    box-sizing: border-box;
+}
+
+article h1 {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    color: var(--donkergroen);
+}
+
+article p {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* dezelfde kaartstijl voor vragen, foto's en video */
+.vraag,
+aside figure {
+    background: var(--lichtgroen);
+    border: 2px solid var(--donkergroen);
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--donkergroen);
+}
+
+.vraag {
+    margin-top: 24px;
+    padding: 20px 24px 8px;
+}
+
+.vraag h4 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: var(--donkergroen);
+}
+
+aside {
+    position: sticky;                    /* blijft in beeld tijdens het scrollen */
+    top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+aside figure {
+    margin: 0;
+    overflow: hidden;
+    transition: transform 0.3s var(--veer);
+}
+
+aside figure:nth-child(1) { transform: rotate(-2deg); }
+aside figure:nth-child(2) { transform: rotate(2deg); }
+aside figure:nth-child(3) { grid-column: 1 / -1; }
+
+aside figure:hover { transform: rotate(0) scale(1.03); }
+
+aside img,
+aside video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;                 /* beide foto's even groot */
+    object-fit: cover;
+}
+
+aside video { aspect-ratio: 16 / 9; }
+
+@media (max-width: 800px) {
+    article { grid-template-columns: 1fr; }
+    aside   { position: static; }
+}
+
+/* ===== Animaties ===== */
+
+@keyframes plof {
+    from { opacity: 0; transform: translateY(-40px) scale(0.5); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes wiebel {
+    25% { scale: 1.15 0.85; }
+    50% { scale: 0.9 1.1; }
+    75% { scale: 1.05 0.95; }
+}
+
+@keyframes zweef    { 50% { translate: 0 -8px; } }
+@keyframes rijden   { from { left: 0; } to { left: calc(100% - 4rem); } }
+@keyframes zwaai    { 25% { rotate: 25deg; } 75% { rotate: -15deg; } }
+@keyframes rinkel   { 20%, 60% { rotate: -20deg; } 40%, 80% { rotate: 20deg; } }
+
+@keyframes verstuur {
+    45% { translate: 40px -30px; rotate: 20deg; opacity: 0; }
+    55% { translate: -40px 10px; opacity: 0; }
+}
+
+/* Rustiger voor wie minder beweging wil */
+@media (prefers-reduced-motion: reduce) {
+    nav a,
+    .knop, .knop::before, .knop::after,
+    footer a, footer a::before,
+    aside figure {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* afbeeldingen onder elkaar */
+aside {
+    position: static;
+    grid-template-columns: 1fr;
+}
+
+aside img {
+    aspect-ratio: 4 / 3;
 }
