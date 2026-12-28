@@ -15,6 +15,12 @@ body {
     margin: 0;
     padding: 20px;
     background: var(--achtergrond);
+    background-image:
+        linear-gradient(rgba(243, 248, 234, 0.60), rgba(243, 248, 234, 0.88)),
+        url("afbeeldingen/achtergrond.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -487,6 +493,12 @@ aside video { aspect-ratio: 16 / 9; }
     to { opacity: 1; translate: 0; scale: 1; }
 }
 
+@keyframes project-titel {
+    from { opacity: 0; translate: 0 16px; scale: .92; }
+    70% { scale: 1.06; }
+    to { opacity: 1; translate: 0; scale: 1; }
+}
+
 @keyframes zweef    { 50% { translate: 0 -8px; } }
 @keyframes rijden   { from { left: 0; } to { left: calc(100% - 4rem); } }
 @keyframes zwaai    { 25% { rotate: 25deg; } 75% { rotate: -15deg; } }
@@ -495,17 +507,6 @@ aside video { aspect-ratio: 16 / 9; }
 @keyframes verstuur {
     45% { translate: 40px -30px; rotate: 20deg; opacity: 0; }
     55% { translate: -40px 10px; opacity: 0; }
-}
-
-/* Rustiger voor wie minder beweging wil */
-@media (prefers-reduced-motion: reduce) {
-    nav a,
-    .knop, .knop::before, .knop::after,
-    footer a, footer a::before,
-    aside figure, .filmrol-baan, .home-titel {
-        animation: none !important;
-        transition: none !important;
-    }
 }
 
 /* ===== Portfolio ===== */
@@ -591,6 +592,18 @@ aside video { aspect-ratio: 16 / 9; }
 
 .tekst { text-align: left; }
 
+.portfolio .project .tekst h2 {
+    display: table;
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+    background: linear-gradient(transparent 72%, var(--felgroen) 72%);
+    animation: project-titel 0.7s var(--veer) both;
+}
+
+.project:nth-of-type(2) .tekst h2 { animation-delay: 0.15s; }
+.project:nth-of-type(3) .tekst h2 { animation-delay: 0.3s; }
+
 .portfolio .tekst p {
     font-size: 1.1rem;
     line-height: 1.7;
@@ -608,7 +621,9 @@ aside video { aspect-ratio: 16 / 9; }
     .over-mij figure { width: min(100%, 420px); margin: 0 auto; }
     .project {
         grid-template-columns: 1fr;
+        gap: 24px;
         min-height: 0;
+        margin-top: 40px;
         padding: 32px 20px 24px;
     }
 
@@ -616,7 +631,6 @@ aside video { aspect-ratio: 16 / 9; }
     .project > .map, .project > .billboard { order: 2; }
 
     article, .over-mij { gap: 32px; padding: 32px 0; }
-    .project { gap: 24px; margin-top: 40px; }
     .map { max-width: 400px; }
     .knoppen { gap: 36px 24px; margin-top: 56px; }
     footer { gap: 16px 24px; padding: 30px 16px 24px; }
@@ -677,21 +691,11 @@ aside video { aspect-ratio: 16 / 9; }
     nav a,
     .knop, .knop::before, .knop::after,
     footer a, footer a::before,
-    aside figure, .over-mij figure {
+    aside figure, .over-mij figure, .filmrol-baan, .home-titel,
+    .portfolio .project .tekst h2 {
         animation: none !important;
         transition: none !important;
     }
 
     .map img, .billboard { transition: none; }
-}
-
-/* ===== Golvende achtergrond ===== */
-
-body {
-    background-image:
-            linear-gradient(rgba(243, 248, 234, 0.60), rgba(243, 248, 234, 0.88)),
-            url("afbeeldingen/achtergrond.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed; /* de golven blijven staan tijdens het scrollen */
 }
