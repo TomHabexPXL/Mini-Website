@@ -2,28 +2,60 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Short+Stack&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
     <title>Portfolio</title>
-    <script src="java.js"></script>
+    <script src="java.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav>
-    <a href="index.html" rel="noopener">Home</a>
-    <a href="portfolio.html" rel="noopener">Portfolio</a>
-    <a href="werkplekbezoek.html" rel="noopener">Werkplekbezoek</a>
-    <a href="over-mij.html" rel="noopener">Over mij</a>
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="werkplekbezoek.html">Werkplekbezoek</a>
+    <a href="over-mij.html">Over mij</a>
 </nav>
 
-<h1>Mijn portfolio</h1>
+<main class="portfolio">
+    <h1>Mijn portfolio</h1>
+    <p>Hier vind je een aantal van mijn projecten.</p>
 
-<p>Hier vind je een aantal van mijn projecten.</p>
+    <section class="project">
+        <div class="map">
+            <img src="afbeeldingen/iceCold.png" alt="Ice cold">
+            <img src="afbeeldingen/smaakVanDeMaand.png" alt="Smaak van de maand">
+            <img src="afbeeldingen/thisIsASmoothie.png" alt="This is a smoothie">
+        </div>
+        <div class="tekst">
+            <h2>Smoothiecampagne</h2>
+            <p>Voor het vak "Graphic Skills 1" moesten we een aantal artboards zo goed mogelijk namaken om onze skills op het gebied van Photoshop te testen. Hier link zie je het resultaat van deze opgave.</p>
+        </div>
+    </section>
+
+    <section class="project">
+        <div class="tekst">
+            <h2>Billboard</h2>
+            <p>Tijdens het vak "Graphic Skills 1" hebben we de essentiële functies van Photoshop bekeken en mee leren werken. Bij dit voorbeeld keken we vooral naar het gebruik van smart objects</p>
+        </div>
+        <img class="billboard" src="afbeeldingen/billboard.png" alt="Billboard">
+    </section>
+
+    <section class="project">
+        <div class="map">
+            <img src="afbeeldingen/distort.png" alt="Distort">
+            <img src="afbeeldingen/biermerken.png" alt="Biermerken">
+            <img src="afbeeldingen/koffie.png" alt="Koffie">
+        </div>
+        <div class="tekst">
+            <h2>Illustrator</h2>
+            <p>In het tweede deel van "Graphic Skills 1" hebben we Illustrator bekeken en mee leren werken. Hier zie je enkele voorbeelden van hoe we deze tool hebben gebruikt tijdens dit onderdeel.</p>
+        </div>
+    </section>
+</main>
+
 <footer>
     <p>Contact</p>
     <p>E-mail: <a href="mailto:Tom.Habex@student.pxl.be">Tom.Habex@student.pxl.be</a></p>

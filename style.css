@@ -360,3 +360,104 @@ aside {
 aside img {
     aspect-ratio: 4 / 3;
 }
+
+/* ===== Portfolio ===== */
+
+.portfolio {
+    align-items: stretch;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* drie even grote blokken */
+.project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    min-height: 580px;
+    box-sizing: border-box;
+    margin-top: 64px;
+    padding: 40px;
+    background: var(--lichtgroen);
+    border: 2px solid var(--donkergroen);
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--donkergroen);
+}
+
+
+/* onzichtbare houder voor de drie foto's */
+.map {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1;
+    justify-self: center;
+}
+
+
+/* de drie foto's in een driehoek, een beetje over elkaar */
+.map img {
+    position: absolute;
+    width: 52%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 6px solid white;
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 18px rgba(5, 73, 5, 0.3);
+    transition: transform 0.3s var(--veer);
+}
+
+.map img:nth-child(1) { top: 6%;    left: 24%; transform: rotate(-3deg); }
+.map img:nth-child(2) { bottom: 6%; left: 4%;  transform: rotate(-9deg); }
+.map img:nth-child(3) { bottom: 6%; right: 4%; transform: rotate(8deg); }
+
+/* de foto waar je over gaat komt naar voren */
+.map img:hover {
+    transform: rotate(0) scale(1.15);
+    z-index: 1;
+}
+
+.billboard {
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    border: 6px solid white;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(5, 73, 5, 0.3);
+    transform: rotate(2deg);
+    transition: transform 0.3s var(--veer);
+}
+
+.billboard:hover {
+    transform: rotate(0) scale(1.08);
+}
+
+.tekst { text-align: left; }
+
+.tekst h2 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    color: var(--donkergroen);
+}
+
+.portfolio .tekst p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+    .project {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding: 40px 20px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map img,
+    .billboard { transition: none; }
+}
