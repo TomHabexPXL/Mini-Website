@@ -19,6 +19,19 @@ body {
     box-sizing: border-box;
 }
 
+h1 {
+    margin: 0 0 20px;
+    color: var(--donkergroen);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+}
+
+h2 {
+    margin: 0 0 12px;
+    color: var(--donkergroen);
+    font-size: 2rem;
+}
+
 main {
     flex: 1;
     display: flex;
@@ -30,10 +43,7 @@ main {
 }
 
 main h1 {
-    font-size: clamp(2.5rem, 8vw, 6rem);
-    margin: 0 0 24px;
-    line-height: 1.1;
-    color: var(--donkergroen);
+    margin-bottom: 24px;
 }
 
 main p {
@@ -235,6 +245,26 @@ footer a[href^="tel:"]:focus-visible::before { animation: rinkel 0.5s linear inf
 
 /* ===== Pagina's met tekst en media ===== */
 
+body > header {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+    box-sizing: border-box;
+}
+
+body > header p {
+    max-width: 900px;
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+body > header h2 {
+    margin-top: 32px;
+}
+
 article {
     flex: 1;
     display: grid;
@@ -246,13 +276,6 @@ article {
     margin: 0 auto;
     padding: 40px 0;
     box-sizing: border-box;
-}
-
-article h1 {
-    margin: 0 0 20px;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    line-height: 1.15;
-    color: var(--donkergroen);
 }
 
 article p {
@@ -282,10 +305,8 @@ aside figure {
 }
 
 aside {
-    position: sticky;                    /* blijft in beeld tijdens het scrollen */
-    top: 20px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 20px;
 }
 
@@ -306,16 +327,11 @@ aside video {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;                 /* beide foto's even groot */
     object-fit: cover;
 }
 
+aside img { aspect-ratio: 4 / 3; }
 aside video { aspect-ratio: 16 / 9; }
-
-@media (max-width: 800px) {
-    article { grid-template-columns: 1fr; }
-    aside   { position: static; }
-}
 
 /* ===== Animaties ===== */
 
@@ -349,16 +365,6 @@ aside video { aspect-ratio: 16 / 9; }
         animation: none !important;
         transition: none !important;
     }
-}
-
-/* afbeeldingen onder elkaar */
-aside {
-    position: static;
-    grid-template-columns: 1fr;
-}
-
-aside img {
-    aspect-ratio: 4 / 3;
 }
 
 /* ===== Portfolio ===== */
@@ -438,18 +444,13 @@ aside img {
 
 .tekst { text-align: left; }
 
-.tekst h2 {
-    margin: 0 0 12px;
-    font-size: 2rem;
-    color: var(--donkergroen);
-}
-
 .portfolio .tekst p {
     font-size: 1.1rem;
     line-height: 1.7;
 }
 
 @media (max-width: 800px) {
+    article { grid-template-columns: 1fr; }
     .project {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -458,6 +459,13 @@ aside img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .map img,
-    .billboard { transition: none; }
+    nav a,
+    .knop, .knop::before, .knop::after,
+    footer a, footer a::before,
+    aside figure {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .map img, .billboard { transition: none; }
 }
