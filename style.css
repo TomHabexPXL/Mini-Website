@@ -70,6 +70,21 @@ main p {
 .home-tekst p { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
 .home .knoppen { justify-content: flex-start; }
 
+.home-titel {
+    max-width: 750px;
+    margin-bottom: 28px;
+    font-size: clamp(3rem, 6.5vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    animation: titel-binnen 0.8s var(--veer) both;
+}
+
+.home-titel span {
+    display: inline-block;
+    color: var(--donkergroen);
+    background: linear-gradient(transparent 68%, var(--felgroen) 68%);
+}
+
 .filmrol {
     position: relative;
     width: 100%;
@@ -467,6 +482,11 @@ aside video { aspect-ratio: 16 / 9; }
     to { transform: translateY(-50%); }
 }
 
+@keyframes titel-binnen {
+    from { opacity: 0; translate: 0 24px; scale: .96; }
+    to { opacity: 1; translate: 0; scale: 1; }
+}
+
 @keyframes zweef    { 50% { translate: 0 -8px; } }
 @keyframes rijden   { from { left: 0; } to { left: calc(100% - 4rem); } }
 @keyframes zwaai    { 25% { rotate: 25deg; } 75% { rotate: -15deg; } }
@@ -482,7 +502,7 @@ aside video { aspect-ratio: 16 / 9; }
     nav a,
     .knop, .knop::before, .knop::after,
     footer a, footer a::before,
-    aside figure, .filmrol-baan {
+    aside figure, .filmrol-baan, .home-titel {
         animation: none !important;
         transition: none !important;
     }
