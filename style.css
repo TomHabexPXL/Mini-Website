@@ -703,7 +703,11 @@ aside video { aspect-ratio: 16 / 9; }
     .tekst h2 { font-size: 1.5rem; }
     .map img, .billboard { border-width: 4px; }
     aside { gap: 28px; }
-    footer { gap: 14px; padding: 24px 12px 20px; }
+    footer {
+        gap: 14px;
+        padding: 24px 12px 20px;
+        border-radius: 24px;
+    }
     footer p:first-child { font-size: 1.5rem; }
     footer a { margin-left: 0; padding: 9px 14px; }
 }
