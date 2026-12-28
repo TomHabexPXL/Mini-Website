@@ -1,5 +1,6 @@
 :root {
     --donkergroen: #054905;
+    --tekstkleur: #17351a;
     --lichtgroen: #E1ECCA;
     --felgroen: #c3f584;
     --achtergrond: #f3f8ea;
@@ -10,6 +11,7 @@
 
 body {
     font-family: 'DM Sans', sans-serif;
+    color: var(--tekstkleur);
     margin: 0;
     padding: 20px;
     background: var(--achtergrond);
@@ -51,6 +53,77 @@ main p {
     max-width: 900px;
     line-height: 1.5;
     margin: 0;
+}
+
+.home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.home-tekst { min-width: 0; }
+.home-tekst p { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+.home .knoppen { justify-content: flex-start; }
+
+.filmrol {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: clamp(360px, 65vh, 560px);
+    justify-self: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: var(--donkergroen);
+    border: 2px solid var(--donkergroen);
+    border-radius: 24px;
+    box-shadow: 0 8px 0 var(--donkergroen);
+}
+
+.filmrol::before,
+.filmrol::after {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    content: "";
+    background: radial-gradient(ellipse 4px 5px at center 8px, var(--achtergrond) 98%, transparent 100%) 0 0 / 100% 24px repeat-y;
+    pointer-events: none;
+}
+
+.filmrol::before { left: 7px; }
+.filmrol::after { right: 7px; }
+
+.filmrol-baan {
+    display: flex;
+    flex-direction: column;
+    padding: 0 34px;
+    animation: filmrol-rollen 24s linear infinite;
+}
+
+.filmrol-reeks {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    gap: 14px;
+    padding: 7px 0;
+}
+
+.filmrol-reeks img {
+    display: block;
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    background: white;
+    border: 4px solid white;
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, .18);
 }
 
 /* ===== Alle knoppen (menu, midden en footer) ===== */
@@ -390,6 +463,10 @@ aside video { aspect-ratio: 16 / 9; }
     75% { scale: 1.05 0.95; }
 }
 
+@keyframes filmrol-rollen {
+    to { transform: translateY(-50%); }
+}
+
 @keyframes zweef    { 50% { translate: 0 -8px; } }
 @keyframes rijden   { from { left: 0; } to { left: calc(100% - 4rem); } }
 @keyframes zwaai    { 25% { rotate: 25deg; } 75% { rotate: -15deg; } }
@@ -405,7 +482,7 @@ aside video { aspect-ratio: 16 / 9; }
     nav a,
     .knop, .knop::before, .knop::after,
     footer a, footer a::before,
-    aside figure {
+    aside figure, .filmrol-baan {
         animation: none !important;
         transition: none !important;
     }
@@ -501,6 +578,12 @@ aside video { aspect-ratio: 16 / 9; }
 
 @media (max-width: 800px) {
     article { grid-template-columns: 1fr; }
+    .home {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
+        gap: 24px;
+        padding: 32px 12px;
+    }
+
     .over-mij { grid-template-columns: 1fr; }
     .over-mij figure { width: min(100%, 420px); margin: 0 auto; }
     .project {
@@ -535,6 +618,17 @@ aside video { aspect-ratio: 16 / 9; }
     main { padding: 32px 8px; }
     main h1 { font-size: clamp(2rem, 9vw, 3rem); }
     main p { font-size: clamp(1.05rem, 4vw, 1.25rem); }
+    .home {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 28px 8px;
+    }
+
+    .filmrol {
+        width: min(100%, 380px);
+        height: 320px;
+    }
+
     .knoppen { gap: 28px 16px; margin-top: 40px; }
     .knop { padding: 14px 22px; font-size: 1.1rem; }
 
@@ -569,4 +663,15 @@ aside video { aspect-ratio: 16 / 9; }
     }
 
     .map img, .billboard { transition: none; }
+}
+
+/* ===== Golvende achtergrond ===== */
+
+body {
+    background-image:
+            linear-gradient(rgba(243, 248, 234, 0.60), rgba(243, 248, 234, 0.88)),
+            url("afbeeldingen/achtergrond.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* de golven blijven staan tijdens het scrollen */
 }
